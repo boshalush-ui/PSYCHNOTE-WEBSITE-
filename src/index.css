@@ -1,0 +1,180 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-navy-950: #060d1a;
+  --color-navy-900: #0b2340;
+  --color-navy-800: #113054;
+  --color-teal-ocean: #0e7490;
+  --color-turquoise-500: #14b8a6;
+  --color-turquoise-600: #0d9488;
+  --font-display: "PARWARDA-2026", "IBM Plex Sans Arabic", "Plus Jakarta Sans", "Noto Sans Arabic", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Official Kurdistan Ministry of Education (E-Parwarda) Bold typeface — embedded locally in /public/fonts/. */
+@font-face {
+  font-family: "PARWARDA-2026";
+  src: url("/fonts/PARWARDA-2026-Bold.ttf") format("truetype"), local("PARWARDA-2026 Bold"), local("PARWARDA-2026BOLD");
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+/* Clean, legible Regular body prose paired with PARWARDA-2026 Bold headings */
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+  font-weight: 400;
+  overflow-x: clip;
+}
+
+[dir="ltr"] body {
+  font-family: "Plus Jakarta Sans", "IBM Plex Sans Arabic", "Noto Sans Arabic", system-ui, sans-serif;
+}
+
+h1, h2, h3, h4 {
+  font-family: "PARWARDA-2026", "IBM Plex Sans Arabic", "Noto Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+[dir="ltr"] h1, [dir="ltr"] h2, [dir="ltr"] h3, [dir="ltr"] h4 {
+  font-family: "Plus Jakarta Sans", "PARWARDA-2026", "IBM Plex Sans Arabic", "Noto Sans Arabic", system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: "PARWARDA-2026", "IBM Plex Sans Arabic", "Plus Jakarta Sans", "Noto Sans Arabic", system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural coordinate hairline pattern for dark scientific surfaces */
+.bg-scientific-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-scientific-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(11, 35, 64, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 35, 64, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Respect RTL/LTR transform origin for scroll progress bar */
+[dir="rtl"] .origin-start {
+  transform-origin: right center;
+}
+[dir="ltr"] .origin-start {
+  transform-origin: left center;
+}
+
+/* Subtle ambient float for featured scientific emblem */
+@keyframes psych-float-subtle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-psych-float {
+  animation: psych-float-subtle 7s ease-in-out infinite;
+}
+
+/* Smooth subtle breathing animation for guided exercises */
+@keyframes psych-breathe {
+  0%, 100% {
+    transform: scale(0.86);
+    opacity: 0.72;
+  }
+  45% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+.animate-psych-breathe {
+  animation: psych-breathe 8s ease-in-out infinite;
+}
+
+/* Subtle travelling sheen on primary CTA / hairline accents */
+@keyframes psych-scan-line {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+}
+
+.animate-psych-scan {
+  animation: psych-scan-line 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in-up 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Respect reduced motion preferences strictly */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hide scrollbars cleanly where horizontal tab strips scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

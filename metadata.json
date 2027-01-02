@@ -1,0 +1,6 @@
+{
+  "name": "PSYCHNOTE",
+  "description": "منصة توعوية لمتابعة حالتك النفسية وتقديم دعم أولي غير تشخيصي",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
